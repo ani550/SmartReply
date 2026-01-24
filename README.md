@@ -1,8 +1,6 @@
 # 📧 MailboxAI - Smart AI Drafts for Gmail
 
-![MailboxAI Banner](https://via.placeholder.com/1200x400.png?text=MailboxAI+Premium+Gmail+Assistant)
-
-**MailboxAI** upgrades your Gmail experience with a premium, FAANG-level AI assistant. Powered by Google's latest **Gemini 3.0 Flash**, it writes professional, strictly formatted email replies in seconds.
+**MailboxAI** upgrades your Gmail experience with a premium, seamless AI assistant. Powered by Google's latest **Gemini 3.0 Flash**, it writes professional, strictly formatted email replies in seconds.
 
 ## ✨ Features
 
@@ -33,6 +31,7 @@ _Link will be added here once published._
 1. **Clone the repo**
    ```bash
    git clone https://github.com/AbhijitMore/MainboxAI.git
+   cd MainboxAI
    ```
 2. **Open Chrome Extensions**
    - Navigate to `chrome://extensions`
