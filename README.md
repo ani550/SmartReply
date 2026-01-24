@@ -30,8 +30,7 @@ _Link will be added here once published._
 
 1. **Clone the repo**
    ```bash
-   git clone https://github.com/AbhijitMore/MainboxAI.git
-   cd MainboxAI
+   git clone https://github.com/AbhijitMore/MailboxAI.git
    ```
 2. **Open Chrome Extensions**
    - Navigate to `chrome://extensions`
