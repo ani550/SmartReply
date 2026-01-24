@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "MailboxAI",
   "version": "1.0.0",
-  "description": "Professional Gmail AI assistant powered by Gemini Nano (Built-in AI).",
+  "description": "Professional Gmail AI assistant powered by Google Gemini 3.0.",
   "permissions": ["activeTab", "storage", "scripting"],
   "host_permissions": ["https://mail.google.com/*"],
   "background": {
