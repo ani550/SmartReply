@@ -51,9 +51,9 @@ _Link will be added here once published._
 
 ## 📸 Gallery
 
-|         Premium Command Palette          |           Smart AI Response            |
-| :--------------------------------------: | :------------------------------------: |
-| ![Compose UI](src/assets/ui_compose.png) | ![Result UI](src/assets/ui_result.png) |
+|         Premium Command Palette          |            Extension Settings            |
+| :--------------------------------------: | :--------------------------------------: |
+| ![Compose UI](src/assets/ui_compose.png) | ![Popup Config](src/assets/ui_popup.png) |
 
 ## 🤝 Contributing
 
