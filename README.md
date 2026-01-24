@@ -49,9 +49,11 @@ _Link will be added here once published._
 3. Click **"Test API Key"** to verify.
 4. Refresh Gmail and enjoy!
 
-## 📸 Screenshot
+## 📸 Gallery
 
-![MailboxAI Preview](src/assets/preview.png)
+|         Premium Command Palette          |           Smart AI Response            |
+| :--------------------------------------: | :------------------------------------: |
+| ![Compose UI](src/assets/ui_compose.png) | ![Result UI](src/assets/ui_result.png) |
 
 ## 🤝 Contributing
 
