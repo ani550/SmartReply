@@ -15,7 +15,7 @@
   - **Quick Chips**: One-click actions (Accept, Decline, Schedule).
   - **Custom Prompts**: Tell AI exactly what to say (e.g., "Ask for Tuesday meeting").
 - **📐 Strict Formatting**:
-  - Auto-greeting & Sign-off (_"Dear X... Thank you, Abhijit"_).
+  - Auto-greeting & Professional Sign-off.
   - Professional tone guidelines.
   - Concise 2-3 paragraph limit.
 - **🔒 Privacy First**:
