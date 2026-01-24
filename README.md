@@ -49,6 +49,10 @@ _Link will be added here once published._
 3. Click **"Test API Key"** to verify.
 4. Refresh Gmail and enjoy!
 
+## 📸 Screenshot
+
+![MailboxAI Preview](src/assets/preview.png)
+
 ## 🤝 Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
