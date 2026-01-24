@@ -49,12 +49,6 @@ _Link will be added here once published._
 3. Click **"Test API Key"** to verify.
 4. Refresh Gmail and enjoy!
 
-## 📸 Screenshots
-
-|                              AI Command Palette                              |                      Smart Reply Generation                      |
-| :--------------------------------------------------------------------------: | :--------------------------------------------------------------: |
-| ![Command Palette](https://via.placeholder.com/400x300?text=Command+Palette) | ![Generation](https://via.placeholder.com/400x300?text=AI+Draft) |
-
 ## 🤝 Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
