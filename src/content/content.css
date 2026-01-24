@@ -1,0 +1,205 @@
+/* MailboxAI: Premium Design System */
+:root {
+  --mai-primary: #6e41c0;
+  --mai-gradient: linear-gradient(135deg, #6e41c0 0%, #4a2b8c 100%);
+  --mai-glass: rgba(255, 255, 255, 0.95);
+  --mai-shadow: 0 10px 40px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.08);
+  --mai-border: rgba(0, 0, 0, 0.08);
+  --mai-text: #1f1f1f;
+  --mai-text-secondary: #666;
+  --mai-radius: 12px;
+}
+
+/* 1. The Trigger Button (Floating Sparkle) */
+.mailbox-ai-btn {
+  background: white;
+  color: var(--mai-primary);
+  border: 1px solid rgba(110, 65, 192, 0.15);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(110, 65, 192, 0.08);
+  position: relative;
+  z-index: 1000;
+  height: 32px;
+  margin-right: 8px;
+}
+
+.mailbox-ai-btn:hover {
+  background: #f8f6fc;
+  border-color: rgba(110, 65, 192, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(110, 65, 192, 0.15);
+}
+
+.mailbox-ai-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* 2. The Command Palette (Popup) */
+.mailbox-ai-dialog {
+  position: absolute;
+  bottom: 50px; /* Position above button */
+  left: 0;
+  width: 400px;
+  background: var(--mai-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 16px;
+  box-shadow: var(--mai-shadow);
+  padding: 16px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: mai-slide-up 0.25s cubic-bezier(0.2, 0, 0, 1);
+  font-family: 'Google Sans', sans-serif;
+}
+
+/* Header with Close Button */
+.mai-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.mai-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mai-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mai-close {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.mai-close:hover {
+  background: rgba(0,0,0,0.05);
+  color: #333;
+}
+
+/* The Prompt Input */
+.mailbox-ai-textarea {
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid var(--mai-border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: title;
+  resize: none;
+  background: white;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.mailbox-ai-textarea:focus {
+  outline: none;
+  border-color: var(--mai-primary);
+  box-shadow: 0 0 0 3px rgba(110, 65, 192, 0.1);
+}
+
+/* Quick Action Chips */
+.mai-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.mai-chip {
+  background: white;
+  border: 1px solid var(--mai-border);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--mai-text);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.mai-chip:hover {
+  background: #f8f6fc;
+  border-color: var(--mai-primary);
+  color: var(--mai-primary);
+}
+
+/* Footer Actions */
+.mailbox-ai-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.mailbox-ai-btn-primary {
+  background: var(--mai-primary);
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(110, 65, 192, 0.2);
+}
+
+.mailbox-ai-btn-primary:hover {
+  background: #5b32a8;
+  transform: translateY(-1px);
+}
+
+/* Animations included in standard CSS */
+@keyframes mai-slide-up {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Typing Indicator Overlay */
+.mai-loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 16px;
+  backdrop-filter: blur(2px);
+  z-index: 10;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mai-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(110, 65, 192, 0.1);
+  border-top-color: var(--mai-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MailboxAI Settings</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header>
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12,2A10,10,0,1,0,22,12,10.011,10.011,0,0,0,12,2Zm0,18a8,8,0,1,1,8-8A8.009,8.009,0,0,1,12,20Zm4.28-10.72-5,5a.75.75,0,0,1-1.06,0l-2.5-2.5a.75.75,0,0,1,1.06-1.06l1.97,1.97,4.47-4.47a.75.75,0,0,1,1.06,1.06Z"
+            />
+          </svg>
+          <h1>MailboxAI</h1>
+        </div>
+        <div class="status-pill" id="ai-status">Checking AI...</div>
+      </header>
+
+      <main>
+        <section class="info-card">
+          <h3>Local AI Interface</h3>
+          <p>
+            MailboxAI uses <strong>Gemini Nano</strong> running directly on your
+            device. Your emails never leave this browser.
+          </p>
+        </section>
+
+        <section class="settings-group">
+          <label for="prompt-style">Response Style</label>
+          <select id="prompt-style">
+            <option value="professional">Professional & Concise</option>
+            <option value="friendly">Friendly & Casual</option>
+            <option value="detailed">Detailed & Sophisticated</option>
+          </select>
+        </section>
+
+        <section class="settings-group">
+          <label for="api-key">Gemini API Key (Optional)</label>
+          <input 
+            type="password" 
+            id="api-key" 
+            placeholder="Enter your Gemini API key"
+            autocomplete="off"
+          />
+          <small style="color: var(--text-sub); font-size: 11px; margin-top: 4px; display: block;">
+            Get your free key at <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: var(--primary);">aistudio.google.com</a>
+          </small>
+          <button id="test-api" class="mailbox-ai-btn" style="width: 100%; margin-top: 8px; justify-content: center; font-size: 12px; padding: 6px 12px; height: auto;">
+            Test API Key
+          </button>
+        </section>
+
+        <section class="setup-guide" id="setup-guide" style="display: none">
+          <div class="alert warning">
+            <h4>API Key Required</h4>
+            <p><strong>Please add your Gemini API key above</strong> to enable AI-powered email replies.</p>
+            <ol>
+              <li>Get a free API key at <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: var(--primary);">aistudio.google.com</a></li>
+              <li>Paste it in the "Gemini API Key" field above</li>
+              <li>Click "Test API Key" to verify it works</li>
+            </ol>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>v1.0.0 • Professional Grade AI</p>
+      </footer>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
