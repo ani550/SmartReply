@@ -51,11 +51,9 @@
 4.  Optionally select your preferred **Tone** (Professional, Friendly, etc.).
 5.  **Important**: Refresh your Gmail tab after saving settings!
 
-## 📸 Gallery
+## 🎥 Demo
 
-|              Draft & Refine              |              Configuration               |
-| :--------------------------------------: | :--------------------------------------: |
-| ![Compose UI](src/assets/ui_compose.png) | ![Popup Config](src/assets/ui_popup.png) |
+![MailboxAI Workflow](src/assets/demo.gif)
 
 ## 🔒 Privacy & Security
 
