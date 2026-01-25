@@ -203,3 +203,47 @@
 }
 
 @keyframes spin { to { transform: rotate(360deg); } }
+ 
+/* Secondary Button (Wireframe) */
+.mai-secondary-btn {
+  background: white;
+  color: var(--mai-text);
+  border: 1px solid var(--mai-border);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mai-secondary-btn:hover {
+  background: #f1f3f4;
+  border-color: #dadce0;
+}
+
+/* Icon Button (Navigation) */
+.mai-icon-btn {
+  background: white;
+  border: 1px solid var(--mai-border);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #666;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.mai-icon-btn:hover:not(:disabled) {
+  background: #f1f3f4;
+  color: #333;
+}
+
+.mai-icon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

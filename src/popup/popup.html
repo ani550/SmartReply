@@ -39,6 +39,14 @@
         </section>
 
         <section class="settings-group">
+          <label for="ai-provider">AI Provider</label>
+          <select id="ai-provider">
+            <option value="gemini">Google Gemini 3.0</option>
+            <option value="groq">Groq (Llama 3 / Mixtral)</option>
+          </select>
+        </section>
+
+        <section class="settings-group" id="gemini-settings">
           <label for="api-key">Gemini API Key (Optional)</label>
           <input 
             type="password" 
@@ -49,20 +57,35 @@
           <small style="color: var(--text-sub); font-size: 11px; margin-top: 4px; display: block;">
             Get your free key at <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: var(--primary);">aistudio.google.com</a>
           </small>
-          <button id="test-api" class="mailbox-ai-btn" style="width: 100%; margin-top: 8px; justify-content: center; font-size: 12px; padding: 6px 12px; height: auto;">
-            Test API Key
-          </button>
         </section>
+
+        <section class="settings-group" id="groq-settings" style="display: none;">
+          <label for="groq-api-key">Groq API Key</label>
+          <input 
+            type="password" 
+            id="groq-api-key" 
+            placeholder="Enter your Groq API key"
+            autocomplete="off"
+          />
+          <small style="color: var(--text-sub); font-size: 11px; margin-top: 4px; display: block;">
+            Get your free key at <a href="https://console.groq.com/keys" target="_blank" style="color: var(--primary);">console.groq.com</a>
+          </small>
+          <label for="groq-model" style="margin-top: 8px;">Model</label>
+          <select id="groq-model">
+            <option value="llama-3.1-8b-instant">Llama 3.1 8B Instant</option>
+          </select>
+        </section>
+
+        <div style="padding: 0 16px 16px 16px;">
+          <button id="test-api" class="mailbox-ai-btn" style="width: 100%; justify-content: center; font-size: 12px; padding: 6px 12px; height: auto;">
+            Test Connection
+          </button>
+        </div>
 
         <section class="setup-guide" id="setup-guide" style="display: none">
           <div class="alert warning">
             <h4>API Key Required</h4>
-            <p><strong>Please add your Gemini API key above</strong> to enable AI-powered email replies.</p>
-            <ol>
-              <li>Get a free API key at <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: var(--primary);">aistudio.google.com</a></li>
-              <li>Paste it in the "Gemini API Key" field above</li>
-              <li>Click "Test API Key" to verify it works</li>
-            </ol>
+            <p><strong>Please add your API key above</strong> to enable AI-powered email replies.</p>
           </div>
         </section>
       </main>

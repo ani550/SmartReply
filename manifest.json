@@ -4,7 +4,11 @@
   "version": "1.0.0",
   "description": "Professional Gmail AI assistant powered by Google Gemini 3.0.",
   "permissions": ["activeTab", "storage", "scripting"],
-  "host_permissions": ["https://mail.google.com/*"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.groq.com/*"
+  ],
   "background": {
     "service_worker": "src/background/background.js"
   },
