@@ -1,9 +1,9 @@
 /**
- * MailboxAI Background Service Worker
+ * SmartReply Background Service Worker
  */
 
 chrome.runtime.onInstalled.addListener(() => {
-  console.log("MailboxAI Extension Installed Successfully.");
+  console.log("SmartReply Extension Installed Successfully.");
 });
 
 // Handle messages from content scripts or popup if needed in the future

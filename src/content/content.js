@@ -1,5 +1,5 @@
 /**
- * MailboxAI Content Script
+ * SmartReply Content Script
  * Handles Gmail DOM observation and UI injection.
  */
 
@@ -7,9 +7,9 @@
 // In a real extension, we might use message passing to the background script,
 // but for simplicity and performance with Gemini Nano, we'll try to use it directly.
 
-const MAILBOX_AI_VERSION = '1.0.0';
+const SMART_REPLY_VERSION = '1.0.0';
 
-class MailboxAI {
+class SmartReply {
   constructor() {
     this.observer = null;
     this.model = null;
@@ -17,7 +17,7 @@ class MailboxAI {
   }
 
   async init() {
-    console.log(`MailboxAI v${MAILBOX_AI_VERSION} initializing...`);
+    console.log(`SmartReply v${SMART_REPLY_VERSION} initializing...`);
     this.setupObserver();
   }
 
@@ -25,14 +25,14 @@ class MailboxAI {
    * Watches for changes in the Gmail DOM to detect when an email thread or reply box is opened.
    */
   setupObserver() {
-    console.log('MailboxAI: Setting up DOM observer...');
-    
+    console.log('SmartReply: Setting up DOM observer...');
+
     // Initial check
     this.checkForReplyBox();
-    
+
     // Set up mutation observer
     this.observer = new MutationObserver((mutations) => {
-      console.log(`MailboxAI: DOM changed (${mutations.length} mutations)`);
+      console.log(`SmartReply: DOM changed (${mutations.length} mutations)`);
       this.checkForReplyBox();
     });
 
@@ -45,8 +45,8 @@ class MailboxAI {
     setInterval(() => {
       this.checkForReplyBox();
     }, 2000); // Check every 2 seconds
-    
-    console.log('MailboxAI: Observer setup complete');
+
+    console.log('SmartReply: Observer setup complete');
   }
 
   /**
@@ -55,25 +55,25 @@ class MailboxAI {
    */
   checkForReplyBox() {
     let foundAny = false;
-    
+
     // Strategy 1: Find by role="textbox" (the actual compose area)
     const composeBoxes = document.querySelectorAll('div[role="textbox"][aria-label*="Message Body"]');
-    console.log(`MailboxAI: Found ${composeBoxes.length} compose textboxes`);
-    
+    console.log(`SmartReply: Found ${composeBoxes.length} compose textboxes`);
+
     composeBoxes.forEach((box, index) => {
       // Find the toolbar by traversing up from the textbox
       let toolbar = this.findToolbarFromTextbox(box);
       if (toolbar) {
-        console.log(`MailboxAI: Found toolbar for compose box ${index}`);
+        console.log(`SmartReply: Found toolbar for compose box ${index}`);
         if (!toolbar.querySelector('.mailbox-ai-btn')) {
-          console.log(`MailboxAI: Injecting button into toolbar ${index}`);
+          console.log(`SmartReply: Injecting button into toolbar ${index}`);
           this.injectButton(toolbar);
           foundAny = true;
         } else {
-          console.log(`MailboxAI: Button already exists in toolbar ${index}`);
+          console.log(`SmartReply: Button already exists in toolbar ${index}`);
         }
       } else {
-        console.log(`MailboxAI: No toolbar found for compose box ${index}`);
+        console.log(`SmartReply: No toolbar found for compose box ${index}`);
       }
     });
 
@@ -85,24 +85,24 @@ class MailboxAI {
       '.aDh',                    // Send button container
       '.dC'                      // Another toolbar variant
     ];
-    
+
     toolbarSelectors.forEach(selector => {
       const toolbars = document.querySelectorAll(selector);
       if (toolbars.length > 0) {
-        console.log(`MailboxAI: Found ${toolbars.length} toolbars via selector: ${selector}`);
+        console.log(`SmartReply: Found ${toolbars.length} toolbars via selector: ${selector}`);
       }
       toolbars.forEach((toolbar, index) => {
         // Make sure this toolbar is in a compose/reply context
         if (this.isReplyToolbar(toolbar) && !toolbar.querySelector('.mailbox-ai-btn')) {
-          console.log(`MailboxAI: Injecting button via ${selector} (toolbar ${index})`);
+          console.log(`SmartReply: Injecting button via ${selector} (toolbar ${index})`);
           this.injectButton(toolbar);
           foundAny = true;
         }
       });
     });
-    
+
     if (!foundAny) {
-      console.log('MailboxAI: No suitable toolbars found for injection');
+      console.log('SmartReply: No suitable toolbars found for injection');
     }
   }
 
@@ -115,10 +115,10 @@ class MailboxAI {
     for (let i = 0; i < 10; i++) {
       current = current.parentElement;
       if (!current) break;
-      
+
       // Look for toolbar indicators
       if (current.querySelector('div[role="button"][aria-label*="Send"]') ||
-          current.querySelector('.T-I.J-J5-Ji.aoO.v7.T-I-atl.L3')) {
+        current.querySelector('.T-I.J-J5-Ji.aoO.v7.T-I-atl.L3')) {
         return current;
       }
     }
@@ -130,32 +130,32 @@ class MailboxAI {
    */
   isReplyToolbar(toolbar) {
     // Check if it contains a Send button or is near a compose area
-    const hasSendButton = toolbar.querySelector('[aria-label*="Send"]') || 
-                          toolbar.querySelector('.T-I-atl') ||
-                          toolbar.textContent.includes('Send');
-    
-    const nearComposeBox = toolbar.closest('div[role="dialog"]') || 
-                           toolbar.closest('.M9') ||
-                           toolbar.querySelector('div[role="textbox"]');
-    
+    const hasSendButton = toolbar.querySelector('[aria-label*="Send"]') ||
+      toolbar.querySelector('.T-I-atl') ||
+      toolbar.textContent.includes('Send');
+
+    const nearComposeBox = toolbar.closest('div[role="dialog"]') ||
+      toolbar.closest('.M9') ||
+      toolbar.querySelector('div[role="textbox"]');
+
     return hasSendButton || nearComposeBox;
   }
 
   /**
-   * Injects the MailboxAI premium button into the Gmail toolbar.
+   * Injects the SmartReply premium button into the Gmail toolbar.
    */
   injectButton(toolbar) {
     // Mark the compose container to prevent duplicate injections
     const composeContainer = toolbar.closest('[role="dialog"]') || toolbar.closest('.M9') || toolbar;
     if (composeContainer.hasAttribute('data-mailboxai-injected')) {
-      console.log('MailboxAI: Container already has button, skipping');
-      return; 
+      console.log('SmartReply: Container already has button, skipping');
+      return;
     }
     composeContainer.setAttribute('data-mailboxai-injected', 'true');
-    console.log('MailboxAI: Creating and injecting premium button...');
+    console.log('SmartReply: Creating and injecting premium button...');
 
     const btn = document.createElement('button');
-    btn.type = 'button'; 
+    btn.type = 'button';
     btn.className = 'mailbox-ai-btn';
     // Use a premium sparkle icon
     btn.innerHTML = `
@@ -164,12 +164,12 @@ class MailboxAI {
       </svg>
       <span>AI Draft</span>
     `;
-    
+
     // Add hover effect via JS for smoother text reveal if needed, 
     // but CSS handles most of it.
-    
+
     btn.addEventListener('click', (e) => {
-      console.log('MailboxAI: Button clicked!');
+      console.log('SmartReply: Button clicked!');
       e.preventDefault();
       e.stopPropagation();
       this.handleGenerate(btn, toolbar);
@@ -177,7 +177,7 @@ class MailboxAI {
 
     // Insert at the beginning of the toolbar
     toolbar.prepend(btn);
-    console.log('MailboxAI: Premium button injected successfully');
+    console.log('SmartReply: Premium button injected successfully');
   }
 
   /**
@@ -194,7 +194,7 @@ class MailboxAI {
 
     const dialog = document.createElement('div');
     dialog.className = 'mailbox-ai-dialog';
-    
+
     // Command Palette Structure
     dialog.innerHTML = `
       <div class="mai-dialog-header">
@@ -250,28 +250,28 @@ class MailboxAI {
     // Ensure parent relative for positioning the absolute dialog
     const parent = btn.closest('div') || btn.parentElement;
     parent.style.position = 'relative';
-    parent.appendChild(dialog); 
+    parent.appendChild(dialog);
 
     // Elements
     const views = {
-        input: dialog.querySelector('#mai-input-view'),
-        review: dialog.querySelector('#mai-review-view')
+      input: dialog.querySelector('#mai-input-view'),
+      review: dialog.querySelector('#mai-review-view')
     };
     const inputs = {
-        prompt: dialog.querySelector('#mai-input-text'),
-        review: dialog.querySelector('#mai-review-text'),
-        refine: dialog.querySelector('#mai-refine-input')
+      prompt: dialog.querySelector('#mai-input-text'),
+      review: dialog.querySelector('#mai-review-text'),
+      refine: dialog.querySelector('#mai-refine-input')
     };
     const buttons = {
-        close: dialog.querySelector('.mai-close'),
-        generate: dialog.querySelector('#mai-generate-btn'),
-        insert: dialog.querySelector('#mai-insert-btn'),
-        update: dialog.querySelector('#mai-update-btn'),
-        prev: dialog.querySelector('#mai-prev-draft'),
-        next: dialog.querySelector('#mai-next-draft')
+      close: dialog.querySelector('.mai-close'),
+      generate: dialog.querySelector('#mai-generate-btn'),
+      insert: dialog.querySelector('#mai-insert-btn'),
+      update: dialog.querySelector('#mai-update-btn'),
+      prev: dialog.querySelector('#mai-prev-draft'),
+      next: dialog.querySelector('#mai-next-draft')
     };
     const labels = {
-        count: dialog.querySelector('#mai-draft-count')
+      count: dialog.querySelector('#mai-draft-count')
     };
     const chips = dialog.querySelectorAll('.mai-chip');
 
@@ -279,17 +279,17 @@ class MailboxAI {
 
     // --- State Management ---
     const updateReviewUI = () => {
-        inputs.review.value = this.draftHistory[this.currentHistoryIndex] || "";
-        labels.count.innerText = `${this.currentHistoryIndex + 1}/${this.draftHistory.length}`;
-        buttons.prev.disabled = this.currentHistoryIndex <= 0;
-        buttons.next.disabled = this.currentHistoryIndex >= this.draftHistory.length - 1;
-        inputs.refine.value = ""; // Clear refinement input on new draft
+      inputs.review.value = this.draftHistory[this.currentHistoryIndex] || "";
+      labels.count.innerText = `${this.currentHistoryIndex + 1}/${this.draftHistory.length}`;
+      buttons.prev.disabled = this.currentHistoryIndex <= 0;
+      buttons.next.disabled = this.currentHistoryIndex >= this.draftHistory.length - 1;
+      inputs.refine.value = ""; // Clear refinement input on new draft
     };
 
     const switchToReview = () => {
-        views.input.style.display = 'none';
-        views.review.style.display = 'block';
-        inputs.review.focus();
+      views.input.style.display = 'none';
+      views.review.style.display = 'block';
+      inputs.review.focus();
     };
 
     // --- Event Handlers ---
@@ -303,7 +303,7 @@ class MailboxAI {
     // Direct Chip Input
     chips.forEach(chip => {
       chip.onclick = () => {
-        const text = chip.innerText.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF] ?/g, ''); 
+        const text = chip.innerText.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF] ?/g, '');
         inputs.prompt.value = text + " ";
         inputs.prompt.focus();
       };
@@ -313,47 +313,47 @@ class MailboxAI {
     buttons.generate.onclick = async () => {
       const userInstructions = inputs.prompt.value.trim() || "Write a professional reply.";
       await this.runGeneration(btn, toolbar, userInstructions, null, dialog, () => {
-          switchToReview();
-          updateReviewUI();
+        switchToReview();
+        updateReviewUI();
       });
     };
 
     // UPDATE / REFINE
     buttons.update.onclick = async () => {
-        const refinement = inputs.refine.value.trim();
-        if (!refinement) return; // Don't run empty
+      const refinement = inputs.refine.value.trim();
+      if (!refinement) return; // Don't run empty
 
-        const currentDraft = inputs.review.value; // Get potentially edited text
-        
-        await this.runGeneration(btn, toolbar, refinement, currentDraft, dialog, () => {
-            updateReviewUI();
-        });
+      const currentDraft = inputs.review.value; // Get potentially edited text
+
+      await this.runGeneration(btn, toolbar, refinement, currentDraft, dialog, () => {
+        updateReviewUI();
+      });
     };
-    
+
     // Allow Enter key in refinement input
     inputs.refine.onkeydown = (e) => {
-        if (e.key === 'Enter') buttons.update.click();
+      if (e.key === 'Enter') buttons.update.click();
     };
 
     // HISTORY NAVIGATION
     buttons.prev.onclick = () => {
-        if (this.currentHistoryIndex > 0) {
-            this.currentHistoryIndex--;
-            updateReviewUI();
-        }
+      if (this.currentHistoryIndex > 0) {
+        this.currentHistoryIndex--;
+        updateReviewUI();
+      }
     };
     buttons.next.onclick = () => {
-        if (this.currentHistoryIndex < this.draftHistory.length - 1) {
-            this.currentHistoryIndex++;
-            updateReviewUI();
-        }
+      if (this.currentHistoryIndex < this.draftHistory.length - 1) {
+        this.currentHistoryIndex++;
+        updateReviewUI();
+      }
     };
 
     // INSERT (Final Action)
     buttons.insert.onclick = () => {
-        const finalText = inputs.review.value;
-        this.insertReply(toolbar, finalText);
-        closeDialog();
+      const finalText = inputs.review.value;
+      this.insertReply(toolbar, finalText);
+      closeDialog();
     };
   }
 
@@ -362,23 +362,23 @@ class MailboxAI {
    * If currentDraft is provided, it performs a refinement.
    */
   async runGeneration(btn, toolbar, userInstructions, currentDraft, dialog, onSuccess) {
-      console.log('MailboxAI: Generating reply...');
-      
-      const overlay = document.createElement('div');
-      overlay.className = 'mai-loading-overlay';
-      overlay.innerHTML = `
+    console.log('SmartReply: Generating reply...');
+
+    const overlay = document.createElement('div');
+    overlay.className = 'mai-loading-overlay';
+    overlay.innerHTML = `
         <div class="mai-spinner"></div>
         <div style="font-size: 13px; font-weight: 500; color: #666;">${currentDraft ? 'Refining...' : 'Drafting reply...'}</div>
       `;
-      dialog.appendChild(overlay);
+    dialog.appendChild(overlay);
 
     try {
       let emailContent = this.extractEmailContent() || "No previous context.";
       let fullContext = "";
 
       if (currentDraft) {
-          // ITERATIVE REFINEMENT PROMPT
-          fullContext = `
+        // ITERATIVE REFINEMENT PROMPT
+        fullContext = `
             ORIGINAL EMAIL CONTEXT:
             "${emailContent}"
 
@@ -395,16 +395,16 @@ class MailboxAI {
             - Output ONLY the new email body.
           `;
       } else {
-          // INITIAL GENERATION PROMPT
-          fullContext = `EMAIL CONTEXT:\n"${emailContent}"\n\nUSER INSTRUCTIONS:\n"${userInstructions}"`;
+        // INITIAL GENERATION PROMPT
+        fullContext = `EMAIL CONTEXT:\n"${emailContent}"\n\nUSER INSTRUCTIONS:\n"${userInstructions}"`;
       }
 
       const response = await this.callAI(fullContext);
-      
+
       // Add to history
       this.draftHistory.push(response);
       this.currentHistoryIndex = this.draftHistory.length - 1;
-      
+
       overlay.remove();
       onSuccess();
 
@@ -425,7 +425,7 @@ class MailboxAI {
     // This is a simplified selector; Gmail's DOM is complex and may require more robust extraction
     const emailBodies = document.querySelectorAll('.a3s.aiL'); // Classes for email message body
     if (emailBodies.length === 0) return null;
-    
+
     // Get the last (most recent) message in the thread
     const latestMessage = emailBodies[emailBodies.length - 1];
     return latestMessage.innerText;
@@ -444,7 +444,7 @@ class MailboxAI {
       chrome.storage.local.get(['aiProvider'], async (result) => {
         const provider = result.aiProvider || 'gemini';
         console.log(`MailboxAI: Using provider: ${provider}`);
-        
+
         if (provider === 'groq') {
           resolve(await this.callGroqAPI(context));
         } else {
@@ -459,12 +459,12 @@ class MailboxAI {
    */
   async callGroqAPI(context) {
     console.log('MailboxAI: Attempting Groq API call...');
-    
+
     return new Promise((resolve) => {
       chrome.storage.local.get(['groqApiKey', 'groqModel'], async (result) => {
         const apiKey = result.groqApiKey;
         const model = result.groqModel || 'llama-3.1-8b-instant';
-        
+
         if (!apiKey) {
           console.warn('MailboxAI: No Groq API key found. Using demo mode.');
           resolve(await this.demoGenerate(context));
@@ -479,7 +479,7 @@ class MailboxAI {
             STRICT FORMATTING RULES:
             1. Start with a proper greeting (e.g., "Hi [Name]," or "Dear [Name],").
             2. Write specific, relevant content in exactly 2-3 short paragraphs.
-            3. End with "Thank you," followed by "Abhijit" on the next line.
+            3. End with "Thank you," followed by "Paradesi Aniprathyush" on the next line.
             4. Do NOT include subject lines or placeholders like [Your Name].
             5. Keep the tone professional but natural.
 
@@ -506,18 +506,18 @@ class MailboxAI {
 
           const data = await response.json();
           const reply = data.choices?.[0]?.message?.content;
-          
+
           if (!reply) throw new Error('No content returned from Groq');
-          
-          console.log('MailboxAI: Groq response received, length:', reply.length);
+
+          console.log('SmartReply: Groq response received, length:', reply.length);
           resolve(reply);
 
         } catch (error) {
-          console.error('MailboxAI: Groq API failed:', error);
+          console.error('SmartReply: Groq API failed:', error);
           if (!error.message.includes('Extension context invalidated')) {
-             resolve(await this.demoGenerate(context));
+            resolve(await this.demoGenerate(context));
           } else {
-             console.error('Extension context invalidated.');
+            console.error('Extension context invalidated.');
           }
         }
       });
@@ -528,23 +528,23 @@ class MailboxAI {
    * Calls the Gemini API as a fallback.
    */
   async callGeminiAPI(context) {
-    console.log('MailboxAI: Attempting Gemini API call...');
-    
+    console.log('SmartReply: Attempting Gemini API call...');
+
     // Get API key from storage
     return new Promise((resolve, reject) => {
       chrome.storage.local.get(['geminiApiKey'], async (result) => {
         const apiKey = result.geminiApiKey;
-        console.log('MailboxAI: Retrieved API key from storage:', apiKey ? `Yes (${apiKey.substring(0, 10)}...)` : 'No');
-        
+        console.log('SmartReply: Retrieved API key from storage:', apiKey ? `Yes (${apiKey.substring(0, 10)}...)` : 'No');
+
         if (!apiKey) {
-          console.warn('MailboxAI: No API key found. Using demo mode.');
+          console.warn('SmartReply: No API key found. Using demo mode.');
           resolve(await this.demoGenerate(context));
           return;
         }
 
         try {
-          console.log('MailboxAI: Making API request to Gemini 3 Flash Preview...');
-          
+          console.log('SmartReply: Making API request to Gemini 3 Flash Preview...');
+
           const prompt = `
             You are a professional email assistant. 
             Draft a reply to the following email.
@@ -552,7 +552,7 @@ class MailboxAI {
             STRICT FORMATTING RULES:
             1. Start with a proper greeting (e.g., "Hi [Name]," or "Dear [Name],").
             2. Write specific, relevant content in exactly 2-3 short paragraphs.
-            3. End with "Thank you," followed by "Abhijit" on the next line.
+            3. End with "Thank you," followed by "Paradesi Aniprathyush" on the next line.
             4. Do NOT include subject lines or placeholders like [Your Name].
             5. Keep the tone professional but natural.
 
@@ -570,34 +570,34 @@ class MailboxAI {
             })
           });
 
-          console.log('MailboxAI: API response status:', response.status);
+          console.log('SmartReply: API response status:', response.status);
 
           if (!response.ok) {
             const errorText = await response.text();
-            console.error('MailboxAI: API Error Response:', errorText);
+            console.error('SmartReply: API Error Response:', errorText);
             throw new Error(`API Error: ${response.status} - ${errorText}`);
           }
 
           const data = await response.json();
-          console.log('MailboxAI: API response data:', data);
+          console.log('SmartReply: API response data:', data);
 
           if (!data.candidates || !data.candidates[0] || !data.candidates[0].content) {
-            console.warn('MailboxAI: No valid candidates returned. This might be due to safety settings or model unavailability.', data);
+            console.warn('SmartReply: No valid candidates returned. This might be due to safety settings or model unavailability.', data);
             throw new Error('No valid response generated by AI.');
           }
 
           const reply = data.candidates[0].content.parts[0].text;
-          console.log('MailboxAI: Gemini API response received, length:', reply.length);
+          console.log('SmartReply: Gemini API response received, length:', reply.length);
           resolve(reply);
         } catch (error) {
-          console.error('MailboxAI: Gemini API failed:', error);
+          console.error('SmartReply: Gemini API failed:', error);
 
           // Only show alert if it's not the "Extension context invalidated" error which is expected on reload
           if (!error.message.includes('Extension context invalidated')) {
-             console.log('MailboxAI: Falling back to demo mode due to error');
-             resolve(await this.demoGenerate(context));
+            console.log('SmartReply: Falling back to demo mode due to error');
+            resolve(await this.demoGenerate(context));
           } else {
-             console.error('Extension context invalidated. Please refresh the page.');
+            console.error('Extension context invalidated. Please refresh the page.');
           }
         }
       });
@@ -610,7 +610,7 @@ class MailboxAI {
   demoGenerate(context) {
     return new Promise((resolve) => {
       setTimeout(() => {
-        resolve(`[DEBUG: Gemini Nano is still activating on your machine]\n\nDear sender,\n\nThank you for reaching out regarding your recent email. I have received the details and would be happy to discuss this further. Please let me know if you are available for a brief call next week to finalize the details.\n\nBest regards,\n(Processed by MailboxAI)`);
+        resolve(`[DEBUG: Gemini Nano is still activating on your machine]\n\nDear sender,\n\nThank you for reaching out regarding your recent email. I have received the details and would be happy to discuss this further. Please let me know if you are available for a brief call next week to finalize the details.\n\nBest regards,\n(Processed by SmartReply)`);
       }, 1200);
     });
   }
@@ -637,4 +637,4 @@ class MailboxAI {
 }
 
 // Initialize the extension logic
-new MailboxAI();
+new SmartReply();

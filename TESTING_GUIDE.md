@@ -1,4 +1,4 @@
-# MailboxAI Testing Guide
+# SmartReply Testing Guide
 
 ## Quick Test in Gmail
 
@@ -25,12 +25,12 @@ The "Generate AI Reply" button should appear in the toolbar area where the Send 
 
 1. Press **F12** or **Cmd+Option+I** to open DevTools
 2. Go to the **Console** tab
-3. Look for messages starting with "MailboxAI"
+3. Look for messages starting with "SmartReply"
 
 You should see:
 
 ```
-MailboxAI v1.0.0 initializing...
+SmartReply v1.0.0 initializing...
 ```
 
 ### Step 5: Run Diagnostic Script
@@ -38,8 +38,8 @@ MailboxAI v1.0.0 initializing...
 Paste this into the console and press Enter:
 
 ```javascript
-// MailboxAI Diagnostic
-console.log("=== MailboxAI Diagnostic ===");
+// SmartReply Diagnostic
+console.log("=== SmartReply Diagnostic ===");
 console.log("1. Extension loaded:", typeof MailboxAI !== "undefined");
 console.log("2. Looking for reply toolbars...");
 
@@ -48,12 +48,12 @@ console.log("   Found toolbars:", toolbars.length);
 
 toolbars.forEach((toolbar, i) => {
   const hasButton = toolbar.querySelector(".mailbox-ai-btn");
-  console.log(`   Toolbar ${i}: Has MailboxAI button =`, !!hasButton);
+  console.log(`   Toolbar ${i}: Has SmartReply button =`, !!hasButton);
 });
 
 console.log("3. Checking for button anywhere on page...");
 const allButtons = document.querySelectorAll(".mailbox-ai-btn");
-console.log("   Total MailboxAI buttons found:", allButtons.length);
+console.log("   Total SmartReply buttons found:", allButtons.length);
 
 if (allButtons.length > 0) {
   console.log("✅ Extension is injecting buttons!");

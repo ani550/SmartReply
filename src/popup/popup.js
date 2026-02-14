@@ -1,5 +1,5 @@
 /**
- * MailboxAI Popup Logic
+ * SmartReply Popup Logic
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         groqModelSelect.selectedIndex = 0;
       }
     }
-    
+
     // Default to Gemini if not set
     const provider = result.aiProvider || 'gemini';
     providerSelect.value = provider;
@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     updateSettingsUI(providerSelect.value);
     saveAllSettings();
   });
-  
+
   [geminiKeyInput, groqKeyInput, groqModelSelect, styleSelect].forEach(el => {
     el.addEventListener('change', saveAllSettings);
     el.addEventListener('blur', saveAllSettings);
@@ -94,62 +94,62 @@ document.addEventListener('DOMContentLoaded', async () => {
     const btn = document.getElementById('test-api');
     const originalText = btn.innerText;
     btn.innerText = 'Testing...';
-    
+
     const provider = providerSelect.value;
 
     if (provider === 'gemini') {
       const apiKey = geminiKeyInput.value.trim();
       if (!apiKey) { alert('Please enter a Gemini API key first!'); btn.innerText = originalText; return; }
-      
+
       try {
         const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ contents: [{ parts: [{ text: 'Say "Hello" in 1 word.' }] }] })
         });
-        
+
         if (response.ok) {
-           const data = await response.json();
-           const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "OK";
-           alert(`✅ Gemini Connected!\nResponse: ${reply}`);
+          const data = await response.json();
+          const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "OK";
+          alert(`✅ Gemini Connected!\nResponse: ${reply}`);
         } else {
-           throw new Error(`Status: ${response.status}`);
+          throw new Error(`Status: ${response.status}`);
         }
       } catch (e) {
         alert('❌ Gemini Test Failed\n\n' + e.message);
       }
-    } 
-    else if (provider === 'groq') {
-       const apiKey = groqKeyInput.value.trim();
-       const model = groqModelSelect.value;
-       if (!apiKey) { alert('Please enter a Groq API key first!'); btn.innerText = originalText; return; }
-
-       try {
-         const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-           method: 'POST',
-           headers: {
-             'Authorization': `Bearer ${apiKey}`,
-             'Content-Type': 'application/json'
-           },
-           body: JSON.stringify({
-             messages: [{ role: 'user', content: 'Say "Hello" in 1 word.' }],
-             model: model || 'llama-3.1-8b-instant'
-           })
-         });
-
-         if (response.ok) {
-           const data = await response.json();
-           const reply = data.choices?.[0]?.message?.content || "OK";
-           alert(`✅ Groq Connected!\nResponse: ${reply}`);
-         } else {
-           const errText = await response.text();
-           throw new Error(`Status: ${response.status}\n${errText}`);
-         }
-       } catch (e) {
-         alert('❌ Groq Test Failed\n\n' + e.message);
-       }
     }
-    
+    else if (provider === 'groq') {
+      const apiKey = groqKeyInput.value.trim();
+      const model = groqModelSelect.value;
+      if (!apiKey) { alert('Please enter a Groq API key first!'); btn.innerText = originalText; return; }
+
+      try {
+        const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${apiKey}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            messages: [{ role: 'user', content: 'Say "Hello" in 1 word.' }],
+            model: model || 'llama-3.1-8b-instant'
+          })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          const reply = data.choices?.[0]?.message?.content || "OK";
+          alert(`✅ Groq Connected!\nResponse: ${reply}`);
+        } else {
+          const errText = await response.text();
+          throw new Error(`Status: ${response.status}\n${errText}`);
+        }
+      } catch (e) {
+        alert('❌ Groq Test Failed\n\n' + e.message);
+      }
+    }
+
     btn.innerText = originalText;
   });
 });

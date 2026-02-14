@@ -1,8 +1,8 @@
-# 📧 MailboxAI - Professional AI Email Assistant
+# 📧 SmartReply - Professional AI Email Assistant
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue.svg) ![License](https://img.shields.io/badge/license-MIT-green.svg) ![Chrome](https://img.shields.io/badge/platform-Chrome_Extension-yellow.svg)
 
-**MailboxAI** transforms your Gmail experience into a productivity powerhouse. It seamlessly integrates a professional AI assistant directly into your compose window, allowing you to draft, refine, and finalize emails in seconds using the world's best AI models.
+**SmartReply** transforms your Gmail experience into a productivity powerhouse. It seamlessly integrates a professional AI assistant directly into your compose window, allowing you to draft, refine, and finalize emails in seconds using the world's best AI models.
 
 ## ✨ Features
 
@@ -32,18 +32,18 @@
 
 1.  **Clone the repository**
     ```bash
-    git clone https://github.com/AbhijitMore/MailboxAI.git
+    git clone https://github.com/ani550/SmartReply.git
     ```
 2.  **Open Chrome Extensions**
     - Navigate to `chrome://extensions`
     - Enable **Developer Mode** (toggle in the top right).
 3.  **Load Extension**
     - Click **"Load unpacked"**.
-    - Select the cloned `MailboxAI` folder.
+    - Select the cloned `SmartReply` folder.
 
 ## ⚙️ Configuration
 
-1.  Click the **MailboxAI icon** in your Chrome toolbar.
+1.  Click the **SmartReply icon** in your Chrome toolbar.
 2.  **Select AI Provider**:
     - **Google Gemini**: Get a free key at [aistudio.google.com](https://aistudio.google.com/app/apikey).
     - **Groq**: Get a free key at [console.groq.com](https://console.groq.com/keys).
@@ -53,7 +53,7 @@
 
 ## 🎥 Demo
 
-![MailboxAI Workflow](src/assets/demo.gif)
+![SmartReply Workflow](src/assets/demo.gif)
 
 ## 🔒 Privacy & Security
 
